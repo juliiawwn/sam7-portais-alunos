@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -u \"u364080597:Jen160621!\" --ftp-create-dirs -T '/c/Users/Júlia e Nilton/Documents/sam7/portais/alunos/thaynara-alves/sam7-logo.jpg' \"ftp://46.202.145.100/public_html/portal-do-aluno-thaynara-alves/sam7-logo.jpg\")",
+      "Bash(curl -u \"u364080597:Jen160621!\" --ftp-create-dirs -T '/c/Users/Júlia e Nilton/Documents/sam7/portais/alunos/thaynara-alves/PORTAL THAYNARA FINAL/avaliacao-fisica.html' \"ftp://46.202.145.100/public_html/portal-do-aluno-thaynara-alves/PORTAL%20THAYNARA%20FINAL/avaliacao-fisica.html\")",
+      "Bash(curl -u \"u364080597:Jen160621!\" --ftp-create-dirs -T '/c/Users/Júlia e Nilton/Documents/sam7/portais/alunos/thaynara-alves/PORTAL THAYNARA FINAL/plano-nutricional.html' \"ftp://46.202.145.100/public_html/portal-do-aluno-thaynara-alves/PORTAL%20THAYNARA%20FINAL/plano-nutricional.html\")",
+      "Bash(curl -u \"u364080597:Jen160621!\" --ftp-create-dirs -T '/c/Users/Júlia e Nilton/Documents/sam7/portais/alunos/thaynara-alves/PORTAL THAYNARA FINAL/plano-treino.html' \"ftp://46.202.145.100/public_html/portal-do-aluno-thaynara-alves/PORTAL%20THAYNARA%20FINAL/plano-treino.html\")",
+      "Bash(curl -u \"u364080597:Jen160621!\" \"ftp://46.202.145.100/\" --quote \"SITE CHMOD 755 public_html/portal-do-aluno-thaynara-alves\")",
+      "Bash(curl *)",
+      "PowerShell(Get-Content 'C:\\\\Users\\\\Júlia e Nilton\\\\Documents\\\\sam7\\\\portais\\\\alunos\\\\thaynara-alves\\\\PORTAL THAYNARA FINAL\\\\plano-treino.html' | Select-Object -Skip 548 -First 6 | ForEach-Object { $_.Substring\\(0, [Math]::Min\\(200, $_.Length\\)\\) })",
+      "PowerShell(\\(Get-Content 'C:\\\\Users\\\\Júlia e Nilton\\\\Documents\\\\sam7\\\\portais\\\\alunos\\\\thaynara-alves\\\\PORTAL THAYNARA FINAL\\\\plano-treino.html' -Raw\\) | Select-String -Pattern '\\(EM|Evillyn|Mercer|Thaynara|TA\\)' -AllMatches | Select-Object -First 5 | ForEach-Object { $_.Matches } | Select-Object -First 10 Value)",
+      "PowerShell(\\(Get-Content 'C:\\\\Users\\\\Júlia e Nilton\\\\Documents\\\\sam7\\\\portais\\\\alunos\\\\thaynara-alves\\\\PORTAL THAYNARA FINAL\\\\plano-nutricional.html' -Raw\\) | Select-String -Pattern '\\(EM|Evillyn|Mercer|Thaynara|TA\\)' -AllMatches | Select-Object -First 5 | ForEach-Object { $_.Matches } | Select-Object -First 10 Value)",
+      "mcp__filesystem__search_files",
+      "mcp__filesystem__list_directory",
+      "mcp__filesystem__list_allowed_directories",
+      "mcp__filesystem__read_text_file",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "mcp__filesystem__edit_file",
+      "mcp__filesystem__directory_tree",
+      "Bash(python3)",
+      "Bash(dir /s \"C:\\\\Users\\\\Júlia e Nilton\\\\Documents\\\\sam7\\\\*nutri*.html\")",
+      "Bash(gh repo *)",
+      "Bash(gh api *)"
+    ]
+  }
+}

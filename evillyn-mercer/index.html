@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal do Aluno — Evillyn Mercer | SAM7 Training</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Mono:wght@400;500;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+  /* SAM7 Design System v1.0 — tokens oficiais */
+  --blue-deep:     #0F089A;
+  --blue-dark:     #160D9A;
+  --blue:          #1E10C7;
+  --blue-vibrant:  #2D1FE0;
+  --blue-50:       rgba(30, 16, 199, 0.04);
+  --blue-100:      rgba(30, 16, 199, 0.08);
+  --blue-200:      rgba(30, 16, 199, 0.16);
+  --blue-solid-100:#ECEAFB;
+  --blue-solid-200:#D6D2F5;
+  --white:         #FFFFFF;
+  --off-white:     #F8F9F7;
+  --ink:           #0A0A14;
+  --muted:         #6B6A82;
+  --muted-light:   #B4B4C4;
+  --line:          #E5E5EC;
+
+  /* aliases pra retrocompatibilidade com CSS legacy */
+  --blue-900: var(--blue-deep);
+  --blue-800: var(--blue);
+  --blue-700: var(--blue-vibrant);
+  --blue-600: var(--blue-vibrant);
+  --blue-400: var(--blue-vibrant);
+  --gray-50:  var(--off-white);
+  --gray-100: #F0F0F5;
+  --gray-200: var(--line);
+  --gray-400: var(--muted-light);
+  --gray-600: var(--muted);
+  --gray-700: var(--muted);
+  --gray-800: var(--ink);
+}
+
+    @keyframes fadeInUp   { from { opacity:0; transform:translateY(20px) } to { opacity:1; transform:translateY(0) } }
+    @keyframes fadeInDown { from { opacity:0; transform:translateY(-14px) } to { opacity:1; transform:translateY(0) } }
+    @keyframes pulseGlow  { 0%,100%{ box-shadow:0 0 0 0 rgba(30,16,199,.25) } 50%{ box-shadow:0 0 0 10px rgba(30,16,199,0) } }
+
+    html, body {
+      background: #F8F9F7;
+      font-family: 'Roboto', sans-serif;
+      color: var(--gray-800);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .portal {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    /* ===== HEADER ===== */
+    .portal-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      animation: fadeInDown .6s ease both;
+    }
+
+    .portal-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 28px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--blue-900), var(--blue-800) 50%, var(--blue-600));
+      margin-bottom: 1.1rem;
+      box-shadow: 0 10px 28px rgba(30,16,199,.28);
+      animation: pulseGlow 2.8s infinite;
+      overflow: hidden;
+    }
+    .portal-logo img {
+      height: 42px;
+      width: auto;
+      display: block;
+      mix-blend-mode: screen;
+      opacity: .96;
+    }
+
+    .portal-title {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--blue-800);
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      margin-bottom: .45rem;
+    }
+
+    .portal-title small {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-400);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: .35rem;
+    }
+
+    .portal-sub {
+      font-size: 13px;
+      color: var(--gray-400);
+      font-weight: 500;
+      line-height: 1.55;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    /* ===== CARDS ===== */
+    .portal-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 2rem;
+    }
+
+    .portal-link {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      animation: fadeInUp .55s ease both;
+    }
+
+    .portal-link:nth-child(1) { animation-delay: .12s; }
+    .portal-link:nth-child(2) { animation-delay: .22s; }
+    .portal-link:nth-child(3) { animation-delay: .32s; }
+    .portal-link:nth-child(4) { animation-delay: .42s; }
+    .portal-link:nth-child(5) { animation-delay: .52s; }
+
+    .portal-link:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue-200);
+      box-shadow: 0 12px 30px rgba(30,16,199,.12);
+    }
+
+    .portal-link:hover .icon {
+      transform: scale(1.08);
+    }
+
+    .portal-link .icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue-900), var(--blue-600));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .25s ease;
+    }
+
+    .portal-link .text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .portal-link .title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gray-800);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .portal-link .subtitle {
+      font-size: 12px;
+      color: var(--gray-400);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .portal-link .arrow {
+      flex-shrink: 0;
+      color: var(--gray-400);
+      transition: color .25s ease, transform .25s ease;
+    }
+
+    .portal-link:hover .arrow {
+      color: var(--blue-800);
+      transform: translateX(3px);
+    }
+
+    /* ===== FOOTER ===== */
+    .portal-footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--gray-400);
+      letter-spacing: .04em;
+      padding-top: 1rem;
+      animation: fadeInUp .6s ease both .45s;
+    }
+
+    .portal-footer strong {
+      color: var(--blue-800);
+      font-weight: 700;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      .portal { padding: 2rem 1rem 1.5rem; }
+      .portal-logo { padding: 13px 22px; border-radius: 16px; margin-bottom: .9rem; }
+      .portal-logo img { height: 34px; }
+      .portal-title { font-size: 24px; }
+      .portal-title small { font-size: 11px; }
+      .portal-sub { font-size: 12px; }
+      .portal-link { padding: 15px 16px; gap: 14px; }
+      .portal-link .icon { width: 42px; height: 42px; border-radius: 11px; }
+      .portal-link .title { font-size: 15px; }
+      .portal-link .subtitle { font-size: 11px; }
+    }
+
+    @media (max-width: 360px) {
+      .portal-title { font-size: 22px; }
+      .portal-link .icon { width: 38px; height: 38px; }
+      .portal-logo { padding: 11px 18px; }
+      .portal-logo img { height: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="portal">
+
+    <!-- HEADER -->
+    <div class="portal-header">
+      <div class="portal-logo">
+        <img src="sam7-logo.jpg" alt="SAM7 Training">
+      </div>
+      <h1 class="portal-title">
+        Portal do Aluno
+      </h1>
+      <p class="portal-sub">Bem-vinda, Evillyn! Aqui está tudo o que você precisa pra acompanhar o seu plano comigo.</p>
+    </div>
+
+    <!-- LINKS -->
+    <div class="portal-links">
+
+      <a class="portal-link" href="plano-nutricional.html">
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10H2A10 10 0 0 1 12 2z"/>
+            <path d="M5 12v2a7 7 0 0 0 14 0v-2"/>
+            <line x1="12" y1="16" x2="12" y2="21"/>
+            <line x1="9" y1="21" x2="15" y2="21"/>
+          </svg>
+        </div>
+        <div class="text">
+          <div class="title">Plano Nutricional</div>
+          <div class="subtitle">Dieta, refeições e lista de compras</div>
+        </div>
+        <svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+
+      <a class="portal-link" href="plano-treino.html">
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 6.5h11"/>
+            <path d="M6.5 17.5h11"/>
+            <path d="M4 8.5v7"/>
+            <path d="M20 8.5v7"/>
+            <path d="M2 12h2"/>
+            <path d="M20 12h2"/>
+            <path d="M8 6v12"/>
+            <path d="M16 6v12"/>
+          </svg>
+        </div>
+        <div class="text">
+          <div class="title">Plano de Treino</div>
+          <div class="subtitle">Sua semana de treino, exercícios e progressão</div>
+        </div>
+        <svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+
+      <a class="portal-link" href="avaliacao-fisica.html">
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/>
+            <path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+            <path d="M12 2v2"/>
+            <path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/>
+            <path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/>
+            <path d="M20 12h2"/>
+            <path d="m4.93 19.07 1.41-1.41"/>
+            <path d="m17.66 6.34 1.41-1.41"/>
+          </svg>
+        </div>
+        <div class="text">
+          <div class="title">Avaliação Física</div>
+          <div class="subtitle">Composição corporal, medidas e metas de 90 dias</div>
+        </div>
+        <svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+
+      <a class="portal-link" href="tutoriais-exercicios.html">
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="23 7 16 12 23 17 23 7"/>
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+          </svg>
+        </div>
+        <div class="text">
+          <div class="title">Tutoriais dos Exercícios</div>
+          <div class="subtitle">Vídeos e instruções passo a passo de cada movimento</div>
+        </div>
+        <svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+
+      <a class="portal-link" href="recibo-pagamento.html">
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
+            <path d="M8 8h8"/>
+            <path d="M8 12h8"/>
+            <path d="M8 16h5"/>
+          </svg>
+        </div>
+        <div class="text">
+          <div class="title">Resumo de Pagamento</div>
+          <div class="subtitle">Serviços contratados, valores e recibo</div>
+        </div>
+        <svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="portal-footer">
+      <strong>SAM7 Company</strong> — Todos os direitos reservados
+    </div>
+
+  </div>
+
+</body>
+</html>

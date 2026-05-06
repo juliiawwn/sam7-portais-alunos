@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação Física — Thaynara Alves | SAM7</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1E10C7;
+  --blue-mid:#3D2FE8;
+  --blue-light:#EEEEFF;
+  --blue-xlight:#F5F5FF;
+  --dark:#0D0B2B;
+  --text:#1a1835;
+  --muted:#7B7A9B;
+  --border:#E3E2F4;
+  --bg:#F6F6FB;
+  --white:#ffffff;
+  --green:#0D9F5A;
+  --green-bg:#E8FBF2;
+  --orange:#D97706;
+  --orange-bg:#FEF3C7;
+  --red:#DC2626;
+  --red-bg:#FEE2E2;
+  --r:14px;
+  --rs:8px;
+  --shadow:0 2px 20px rgba(30,16,199,.07);
+  --shadow-lg:0 8px 40px rgba(30,16,199,.12);
+  --font:'DM Sans',sans-serif;
+  --mono:'DM Mono',monospace;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+
+/* ── HEADER ── */
+.header{
+  background:linear-gradient(135deg,var(--dark) 0%,var(--blue) 100%);
+  padding:28px 32px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.header-left{display:flex;align-items:center;gap:16px}
+.avatar{
+  width:56px;height:56px;border-radius:50%;
+  background:rgba(255,255,255,.18);
+  border:2px solid rgba(255,255,255,.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:700;color:#fff;letter-spacing:-.5px;
+  flex-shrink:0;
+}
+.header-info h1{font-size:22px;font-weight:700;color:#fff;letter-spacing:-.3px}
+.header-info p{font-size:12px;color:rgba(255,255,255,.7);margin-top:2px}
+.header-kpis{display:flex;gap:12px;flex-wrap:wrap}
+.kpi-badge{
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:10px;padding:10px 18px;text-align:center;backdrop-filter:blur(8px);
+}
+.kpi-badge .kv{font-size:22px;font-weight:700;color:#fff;line-height:1}
+.kpi-badge .kl{font-size:10px;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.6px;margin-top:3px}
+
+/* ── LAYOUT ── */
+.page{max-width:1100px;margin:0 auto;padding:24px 20px 48px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+/* ── CARD ── */
+.card{
+  background:var(--white);border-radius:var(--r);
+  border:1px solid var(--border);box-shadow:var(--shadow);
+  padding:22px;
+}
+.card-title{
+  font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.7px;color:var(--blue);
+  display:flex;align-items:center;gap:6px;margin-bottom:14px;
+}
+.card-title svg{flex-shrink:0}
+
+/* ── AVALIAÇÃO GERAL ── */
+.avaliacao-text{
+  border-left:3px solid var(--blue);
+  padding-left:14px;
+  font-size:13.5px;line-height:1.7;color:#3a3860;
+  margin-bottom:16px;
+}
+.badges-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge{
+  font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;
+}
+.badge.blue{background:var(--blue-light);color:var(--blue)}
+.badge.orange{background:var(--orange-bg);color:var(--orange)}
+.badge.green{background:var(--green-bg);color:var(--green)}
+.badge.red{background:var(--red-bg);color:var(--red)}
+
+/* ── METAS 90 DIAS ── */
+.metas-section .meta-item{margin-bottom:16px}
+.meta-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.meta-label{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.meta-values{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.meta-values span{color:var(--blue);font-weight:600}
+.progress-bar{height:8px;background:#EBEBF5;border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;transition:width .8s ease}
+.progress-fill.blue{background:linear-gradient(90deg,var(--blue-mid),var(--blue))}
+.progress-fill.green{background:linear-gradient(90deg,#10B981,var(--green))}
+.meta-desc{font-size:11px;color:var(--muted);margin-top:4px}
+
+.medidas-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.medida-item{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg);border-radius:var(--rs)}
+.medida-label{font-size:12px;color:var(--muted)}
+.medida-val{font-size:12px;font-weight:600;font-family:var(--mono)}
+.medida-val .arrow{color:var(--blue);margin:0 4px}
+
+.acomp-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.acomp-item{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:#3a3860}
+.acomp-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:5px}
+
+/* ── NUTRIÇÃO ── */
+.nutri-highlight{
+  background:var(--green-bg);border-left:3px solid var(--green);
+  border-radius:0 var(--rs) var(--rs) 0;
+  padding:12px 14px;font-size:13px;line-height:1.65;color:#065f46;
+  margin-bottom:16px;
+}
+.nutri-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.nutri-kpi{text-align:center;padding:14px 8px;background:var(--bg);border-radius:var(--rs);border:1px solid var(--border)}
+.nutri-kpi .nk-val{font-size:20px;font-weight:700;color:var(--blue);line-height:1}
+.nutri-kpi .nk-label{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-top:4px}
+.nutri-kpi .nk-sub{font-size:10px;color:var(--muted);margin-top:2px}
+
+.nutri-warning{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--orange-bg);border-radius:var(--rs);
+  padding:10px 14px;font-size:12px;color:#92400e;margin-top:12px;
+}
+.warn-icon{font-size:15px;flex-shrink:0;margin-top:1px}
+
+/* ── GAUGE ── */
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0}
+canvas#gauge{display:block}
+.gauge-label{font-size:13px;color:var(--muted);text-align:center}
+.gauge-pct{font-size:36px;font-weight:700;color:var(--blue);text-align:center;line-height:1;margin-top:-8px}
+.gauge-sub{font-size:11px;color:var(--muted);text-align:center}
+
+.comp-bars{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.comp-bar-item{display:flex;align-items:center;gap:10px}
+.comp-bar-label{font-size:12px;width:90px;flex-shrink:0;color:var(--muted)}
+.comp-bar-track{flex:1;height:10px;background:#EBEBF5;border-radius:5px;overflow:hidden}
+.comp-bar-fill{height:100%;border-radius:5px}
+.comp-bar-val{font-size:12px;font-weight:600;width:60px;text-align:right;font-family:var(--mono)}
+
+/* ── MEDIDAS CARDS ── */
+.medida-card{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--rs);padding:14px;text-align:center;
+}
+.medida-card .mc-val{font-size:20px;font-weight:700;color:var(--blue);line-height:1}
+.medida-card .mc-unit{font-size:11px;color:var(--muted);margin-left:2px}
+.medida-card .mc-label{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* ── CLASSIFICAÇÃO ── */
+.classif-bar{
+  height:14px;border-radius:7px;
+  background:linear-gradient(90deg,#10b981 0%,#3b82f6 30%,#f59e0b 60%,#ef4444 100%);
+  position:relative;margin:12px 0 6px;
+}
+.classif-marker{
+  position:absolute;top:-5px;transform:translateX(-50%);
+  width:24px;height:24px;border-radius:50%;
+  background:var(--white);border:3px solid var(--blue);
+  box-shadow:0 2px 8px rgba(30,16,199,.3);
+}
+.classif-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:8px}
+.classif-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.classif-cat{
+  padding:8px;border-radius:var(--rs);text-align:center;
+  border:1.5px solid transparent;
+}
+.classif-cat.active{border-color:var(--blue);background:var(--blue-light)}
+.classif-cat .cc-range{font-size:10px;font-weight:600;color:var(--muted)}
+.classif-cat .cc-name{font-size:11px;font-weight:600;color:var(--text);margin-top:2px}
+.classif-cat.active .cc-range,.classif-cat.active .cc-name{color:var(--blue)}
+
+/* ── PROTOCOLO ── */
+.proto-dobras{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.proto-dobra{
+  flex:1;min-width:100px;
+  background:var(--bg);border-radius:var(--rs);
+  padding:12px;text-align:center;border:1px solid var(--border);
+}
+.proto-dobra .pd-val{font-size:22px;font-weight:700;color:var(--blue)}
+.proto-dobra .pd-unit{font-size:11px;color:var(--muted)}
+.proto-dobra .pd-label{font-size:11px;color:var(--muted);margin-top:4px}
+.proto-soma{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:12px;padding:12px;
+  background:var(--blue-light);border-radius:var(--rs);
+  font-size:13px;font-weight:600;color:var(--blue);
+}
+
+/* ── RESUMO FINAL ── */
+.resumo-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.resumo-card{
+  background:var(--white);border-radius:var(--r);
+  border:1px solid var(--border);padding:20px;text-align:center;
+  box-shadow:var(--shadow);
+}
+.resumo-card .rc-val{font-size:28px;font-weight:700;color:var(--blue);line-height:1}
+.resumo-card .rc-label{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-top:6px}
+
+/* ── FOOTER ── */
+.page-footer{
+  background:var(--dark);color:rgba(255,255,255,.6);
+  text-align:center;padding:18px;font-size:12px;margin-top:40px;
+}
+.page-footer strong{color:#fff}
+
+/* ── SECTION DIVIDER ── */
+.sec-divider{
+  display:flex;align-items:center;gap:12px;
+  margin:28px 0 16px;
+}
+.sec-divider h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--blue);white-space:nowrap}
+.sec-divider hr{flex:1;border:none;border-top:1px solid var(--border)}
+
+/* spacer */
+.mt8{margin-top:8px}
+.mt12{margin-top:12px}
+.mt16{margin-top:16px}
+.mt20{margin-top:20px}
+
+@media(max-width:900px){
+  .grid-2{grid-template-columns:1fr}
+  .grid-4,.nutri-kpis,.resumo-cards{grid-template-columns:1fr 1fr}
+  .classif-cats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .header{padding:20px 16px}
+  .header-kpis{gap:8px}
+  .kpi-badge{padding:8px 12px}
+  .kpi-badge .kv{font-size:18px}
+  .grid-3,.grid-4,.nutri-kpis,.resumo-cards{grid-template-columns:1fr 1fr}
+  .page{padding:16px 12px 40px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="avatar">T</div>
+    <div class="header-info">
+      <h1>Thaynara Alves</h1>
+      <p>Avaliação · 28 de Abril de 2026 · 37 anos · Recomposição Corporal</p>
+    </div>
+  </div>
+  <div class="header-kpis">
+    <div class="kpi-badge">
+      <div class="kv">24.6%</div>
+      <div class="kl">Gordura Atual</div>
+    </div>
+    <div class="kpi-badge">
+      <div class="kv">56.2 kg</div>
+      <div class="kl">Massa Magra</div>
+    </div>
+    <div class="kpi-badge">
+      <div class="kv">26.4</div>
+      <div class="kl">IMC</div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- SEÇÃO 1: AVALIAÇÃO + METAS -->
+  <div class="sec-divider"><h2>📋 Avaliação Geral & Metas 90 Dias</h2><hr></div>
+  <div class="grid-2">
+
+    <!-- AVALIAÇÃO GERAL -->
+    <div class="card">
+      <div class="card-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        Avaliação Geral
+      </div>
+      <p class="avaliacao-text">
+        Thaynara, você tem IMC 26,4 com uma composição corporal favorável para recomposição. Com 56,2 kg de massa magra e 24,6% de gordura, a estrutura está lá — o trabalho agora é preservar e construir músculo enquanto reduzimos gordura de forma progressiva. Treinando 5x por semana você tem o volume certo para acelerar esse processo. Os resultados aparecem primeiro na força e nas medidas — a balança é o último indicador a mudar.
+      </p>
+      <div class="badges-row">
+        <span class="badge blue">56,2 kg Massa Magra</span>
+        <span class="badge orange">24,6% Gordura</span>
+        <span class="badge orange">IMC 26,4 Sobrepeso Leve</span>
+        <span class="badge green">RCQ 0,78 Normal</span>
+      </div>
+    </div>
+
+    <!-- METAS 90 DIAS -->
+    <div class="card metas-section">
+      <div class="card-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        Metas para 90 Dias (Perda de Gordura + Tonificação)
+      </div>
+
+      <div class="meta-item">
+        <div class="meta-header">
+          <div class="meta-label">📉 Redução de Gordura</div>
+          <div class="meta-values">24,6% → <span>21%</span></div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill blue" style="width:70%"></div></div>
+        <div class="meta-desc">Redução estimada de ~2,7 kg de gordura em 90 dias com recomposição progressiva</div>
+      </div>
+
+      <div class="meta-item">
+        <div class="meta-header">
+          <div class="meta-label">💪 Tonificação Muscular</div>
+          <div class="meta-values">56,2 kg → <span>57,7 kg</span></div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill green" style="width:55%"></div></div>
+        <div class="meta-desc">Ganho estimado de ~1,5 kg de massa magra com treino de força 5x/semana</div>
+      </div>
+
+      <div class="card-title mt16" style="margin-bottom:10px">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>
+        Metas de Medidas para 90 Dias
+      </div>
+      <div class="medidas-grid">
+        <div class="medida-item"><span class="medida-label">Peso</span><span class="medida-val">74,5<span class="arrow">→</span>73 kg</span></div>
+        <div class="medida-item"><span class="medida-label">Cintura</span><span class="medida-val">78<span class="arrow">→</span>74 cm</span></div>
+        <div class="medida-item"><span class="medida-label">Glúteo</span><span class="medida-val">100<span class="arrow">→</span>100 cm</span></div>
+        <div class="medida-item"><span class="medida-label">Coxa Esq.</span><span class="medida-val">64<span class="arrow">→</span>63 cm</span></div>
+        <div class="medida-item"><span class="medida-label">Braço Dir.</span><span class="medida-val">28<span class="arrow">→</span>29 cm</span></div>
+        <div class="medida-item"><span class="medida-label">Panturrilha</span><span class="medida-val">35<span class="arrow">→</span>35 cm</span></div>
+      </div>
+
+      <div class="card-title mt16" style="margin-bottom:10px;font-size:10px">Acompanhamento</div>
+      <div class="acomp-list">
+        <div class="acomp-item"><div class="acomp-dot"></div>Pesagem 1x por semana (mesmo horário, em jejum)</div>
+        <div class="acomp-item"><div class="acomp-dot"></div>Check-in semanal no domingo (treinos, dieta, sono e energia)</div>
+        <div class="acomp-item"><div class="acomp-dot"></div>Fotos comparativas mensais (mesma pose e luz)</div>
+        <div class="acomp-item"><div class="acomp-dot"></div>Próxima avaliação física: 28 de Julho de 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 2: COMPOSIÇÃO CORPORAL -->
+  <div class="sec-divider"><h2>⚖️ Composição Corporal</h2><hr></div>
+  <div class="grid-2">
+
+    <!-- GAUGE -->
+    <div class="card">
+      <div class="card-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Percentual de Gordura
+      </div>
+      <div class="gauge-wrap">
+        <canvas id="gauge" width="220" height="130"></canvas>
+        <div class="gauge-pct">24,6%</div>
+        <div class="gauge-sub">Gordura Corporal Total</div>
+      </div>
+      <div class="comp-bars mt16">
+        <div class="comp-bar-item">
+          <div class="comp-bar-label">Massa Magra</div>
+          <div class="comp-bar-track"><div class="comp-bar-fill" style="width:75.4%;background:linear-gradient(90deg,#10b981,#059669)"></div></div>
+          <div class="comp-bar-val" style="color:#059669">56,2 kg</div>
+        </div>
+        <div class="comp-bar-item">
+          <div class="comp-bar-label">Massa Gorda</div>
+          <div class="comp-bar-track"><div class="comp-bar-fill" style="width:24.6%;background:linear-gradient(90deg,#f59e0b,#d97706)"></div></div>
+          <div class="comp-bar-val" style="color:#d97706">18,3 kg</div>
+        </div>
+        <div class="comp-bar-item">
+          <div class="comp-bar-label">Peso Total</div>
+          <div class="comp-bar-track"><div class="comp-bar-fill" style="width:100%;background:linear-gradient(90deg,var(--blue-mid),var(--blue))"></div></div>
+          <div class="comp-bar-val" style="color:var(--blue)">74,5 kg</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDIDAS GRID -->
+    <div class="card">
+      <div class="card-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 12h20M12 2v20M4.9 4.9l14.1 14.1M19.1 4.9L5 19"/></svg>
+        Medidas Antropométricas
+      </div>
+      <div class="grid-3" style="gap:10px">
+        <div class="medida-card"><div class="mc-val">96<span class="mc-unit">cm</span></div><div class="mc-label">Tórax</div></div>
+        <div class="medida-card"><div class="mc-val">76<span class="mc-unit">cm</span></div><div class="mc-label">Ab. do Peito</div></div>
+        <div class="medida-card"><div class="mc-val">78<span class="mc-unit">cm</span></div><div class="mc-label">Cintura</div></div>
+        <div class="medida-card"><div class="mc-val">100<span class="mc-unit">cm</span></div><div class="mc-label">Glúteo</div></div>
+        <div class="medida-card"><div class="mc-val">28<span class="mc-unit">cm</span></div><div class="mc-label">Braço</div></div>
+        <div class="medida-card"><div class="mc-val">64<span class="mc-unit">cm</span></div><div class="mc-label">Perna/Coxa</div></div>
+        <div class="medida-card"><div class="mc-val">35<span class="mc-unit">cm</span></div><div class="mc-label">Panturrilha</div></div>
+        <div class="medida-card"><div class="mc-val">1,68<span class="mc-unit">m</span></div><div class="mc-label">Altura</div></div>
+        <div class="medida-card"><div class="mc-val">74,5<span class="mc-unit">kg</span></div><div class="mc-label">Peso</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 3: CLASSIFICAÇÃO + PROTOCOLO -->
+  <div class="sec-divider"><h2>📊 Classificação & Protocolo</h2><hr></div>
+  <div class="grid-2">
+
+    <div class="card">
+      <div class="card-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        Classificação por Faixa de Gordura (Feminino, 35-39 anos)
+      </div>
+      <div class="classif-bar">
+        <!-- marcador em ~70% do bar para ~24.6% → escala 0-35% -->
+        <div class="classif-marker" style="left:70%"></div>
+      </div>
+      <div class="classif-labels">
+        <span>0%</span><span>14%</span><span>18%</span><span>25%</span><span>35%</span>
+      </div>
+      <div class="classif-cats mt12">
+        <div class="classif-cat"><div class="cc-range">&lt;14%</div><div class="cc-name">Atlética / Fitness</div></div>
+        <div class="classif-cat"><div class="cc-range">14-17%</div><div class="cc-name">Muito Bom</div></div>
+        <div class="classif-cat active"><div class="cc-range">18-24%</div><div class="cc-name">Normal ← ATUAL</div></div>
+        <div class="classif-cat"><div class="cc-range">25%+</div><div class="cc-name">Acima da Média</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+        Protocolo 3 Dobras — Jackson-Pollock (Feminino)
+      </div>
+      <div class="proto-dobras">
+        <div class="proto-dobra"><div class="pd-val">15</div><div class="pd-unit">mm</div><div class="pd-label">Dobra 1</div></div>
+        <div class="proto-dobra"><div class="pd-val">20</div><div class="pd-unit">mm</div><div class="pd-label">Dobra 2</div></div>
+        <div class="proto-dobra"><div class="pd-val">25</div><div class="pd-unit">mm</div><div class="pd-label">Dobra 3</div></div>
+      </div>
+      <div class="proto-soma">
+        Soma total: <strong>60 mm</strong> &nbsp;·&nbsp; DC: <strong>1,0430 g/cm³</strong> &nbsp;·&nbsp; Fórmula: <strong>Siri</strong>
+      </div>
+      <div class="mt12" style="font-size:12px;color:var(--muted);line-height:1.6">
+        <strong style="color:var(--text)">Fórmula:</strong> DC = 1,0994921 – (0,0009929 × Σ) + (0,0000023 × Σ²) – (0,0001392 × idade)<br>
+        <strong style="color:var(--text)">%G:</strong> (495 ÷ DC) – 450 = <strong style="color:var(--blue)">24,57%</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUMO FINAL -->
+  <div class="sec-divider"><h2>✅ Resumo Final</h2><hr></div>
+  <div class="resumo-cards">
+    <div class="resumo-card"><div class="rc-val">24,6%</div><div class="rc-label">Body Fat</div></div>
+    <div class="resumo-card"><div class="rc-val">56,2 kg</div><div class="rc-label">Massa Magra</div></div>
+    <div class="resumo-card"><div class="rc-val">18,3 kg</div><div class="rc-label">Massa Gorda</div></div>
+    <div class="resumo-card"><div class="rc-val" style="font-size:18px">Normal</div><div class="rc-label">Classificação</div></div>
+  </div>
+
+  <!-- SEÇÃO 4: NUTRIÇÃO -->
+  <div class="sec-divider"><h2>🥗 Nutrição: Moderate Carb (Para Recomposição Corporal)</h2><hr></div>
+  <div class="card">
+    <div class="nutri-highlight">
+      Sua abordagem é <strong>moderate carb</strong> com déficit moderado de 300 kcal — proteína alta para preservar massa magra enquanto reduz gordura. São 5 refeições por dia (café, pré-treino, almoço, pós-treino e jantar) com intervalos de 2,5 a 4 horas. Nada de pular refeição. Você tem 1 refeição livre por semana pra matar a vontade sem sair do plano. A regra é simples: comeu, esqueceu, volta no dia seguinte.
+    </div>
+    <div class="nutri-kpis">
+      <div class="nutri-kpi">
+        <div class="nk-val">1.950</div>
+        <div class="nk-label">Calorias Diárias</div>
+        <div class="nk-sub">Déficit 300 kcal</div>
+      </div>
+      <div class="nutri-kpi">
+        <div class="nk-val">150g</div>
+        <div class="nk-label">Proteína</div>
+        <div class="nk-sub">2,0 g/kg</div>
+      </div>
+      <div class="nutri-kpi">
+        <div class="nk-val">168g</div>
+        <div class="nk-label">Carboidratos</div>
+        <div class="nk-sub">Moderados</div>
+      </div>
+      <div class="nutri-kpi">
+        <div class="nk-val">75g</div>
+        <div class="nk-label">Gorduras</div>
+        <div class="nk-sub">1,0 g/kg</div>
+      </div>
+    </div>
+    <div class="nutri-warning">
+      <span class="warn-icon">⚠️</span>
+      <span><strong>Hidratação:</strong> mínimo 2,0 L de água por dia. Nos dias de treino vai para <strong>2,5 L</strong>. Nunca treinar em jejum — faça um lanche leve 1h antes.</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <strong>SAM7 Company</strong> · Matheus Sampaio · Consultoria Online · Avaliação gerada em 28/04/2026
+</div>
+
+<script>
+// GAUGE
+(function(){
+  const canvas = document.getElementById('gauge');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const cx = canvas.width/2, cy = canvas.height - 10;
+  const R = 95, pct = 24.6, maxPct = 35;
+
+  // Track
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, Math.PI, 0);
+  ctx.lineWidth = 14;
+  ctx.strokeStyle = '#EBEBF5';
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  // Fill - gradient
+  const angle = Math.PI + (pct/maxPct) * Math.PI;
+  const grad = ctx.createLinearGradient(cx-R, cy, cx+R, cy);
+  grad.addColorStop(0, '#3D2FE8');
+  grad.addColorStop(1, '#1E10C7');
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, Math.PI, angle);
+  ctx.lineWidth = 14;
+  ctx.strokeStyle = grad;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  // Tick labels
+  ctx.fillStyle = '#7B7A9B';
+  ctx.font = '10px DM Sans, sans-serif';
+  ctx.textAlign = 'center';
+  const ticks = [0,10,20,30,35];
+  ticks.forEach(t => {
+    const a = Math.PI + (t/maxPct)*Math.PI;
+    const tx = cx + (R+22)*Math.cos(a);
+    const ty = cy + (R+22)*Math.sin(a);
+    ctx.fillText(t+'%', tx, ty);
+  });
+})();
+</script>
+</body>
+</html>

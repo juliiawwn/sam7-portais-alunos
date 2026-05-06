@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sed -i 's|<div class=\"obs-dia-tipo\">2\\\\.000 kcal</div>|<div class=\"obs-dia-tipo\">1.730 kcal</div>|g' 'C:/Users/Júlia e Nilton/Documents/sam7/portais/alunos/thais-ferreira/PORTAL THAIS FINAL/avaliacao-fisica.html')",
+      "Bash(sed -i 's|<div class=\"obs-dia-carbo\">Déficit 265 kcal</div>|<div class=\"obs-dia-carbo\">Déficit 300 kcal</div>|g' 'C:/Users/Júlia e Nilton/Documents/sam7/portais/alunos/thais-ferreira/PORTAL THAIS FINAL/avaliacao-fisica.html')",
+      "Bash(sed -i 's|<div class=\"obs-dia-tipo\">123g</div>|<div class=\"obs-dia-tipo\">130g</div>|g' 'C:/Users/Júlia e Nilton/Documents/sam7/portais/alunos/thais-ferreira/PORTAL THAIS FINAL/avaliacao-fisica.html')",
+      "Bash(sed -i 's|<div class=\"obs-dia-carbo\">2,6 g/kg MM</div>|<div class=\"obs-dia-carbo\">2,0 g/kg</div>|g' 'C:/Users/Júlia e Nilton/Documents/sam7/portais/alunos/thais-ferreira/PORTAL THAIS FINAL/avaliacao-fisica.html')",
+      "Bash(sed -i 's|<div class=\"obs-dia-tipo\">238g</div>|<div class=\"obs-dia-tipo\">167g</div>|g' 'C:/Users/Júlia e Nilton/Documents/sam7/portais/alunos/thais-ferreira\\\\PORTAL THAIS FINAL/avaliacao-fisica.html')"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__filesystem__edit_file",
+      "Bash(git -C \"C:\\\\Users\\\\Júlia e Nilton\\\\Documents\\\\sam7\" status --short \"portais/alunos/thais-ferreira/PORTAL THAIS FINAL/avaliacao-fisica.html\")",
+      "Bash(powershell -Command \"\\(Get-Content 'plano-nutricional.html' -Raw\\) -replace '🥞 |🍳 |🌮 |🥣 |🥤 |🍗 ', '' | Set-Content 'plano-nutricional.html' -NoNewline -Encoding utf8\")"
+    ]
+  }
+}
